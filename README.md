@@ -2,6 +2,7 @@
 Check how green your neighborhood is by inputting coordinates of the desired area and it will generate an image of the area with the specifed years and season.
 
 ![NDVI Map](Screenshots/Vancouver_ndvi.png)
+![NDVI Map](Screenshots/Seattle_ndvi.png)
 
 # How It Works
 - Uses 5 satellite images with the least cloud coverage taken within the same season of both years, 
@@ -10,10 +11,15 @@ Check how green your neighborhood is by inputting coordinates of the desired are
 - Calculates percent change of NDVI values from both years.
 
 
-# Libraries
+# Libraries 
+!!(These need to be downloaded for this to work)!!
 - Numpy
 - Matlab
 - Rasterio
 - Shapely
 - Microsoft Planetary Computer
+
+# Future Improvements:
+- Adjust ImageSearcher to use existing number of images that it could find if there was less than 5 images found within that year and warn user that it might not be as accurate
+- Add more masking such as snow, cloud shadows to increase its accuracy since these factors can also affect red/near infrared light reflections.
 
