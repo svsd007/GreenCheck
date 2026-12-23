@@ -1,8 +1,10 @@
 # GreenCheck
 Check how green your neighborhood is by inputting coordinates of the desired area and it will generate an image of the area with the specifed years and season.
 
-![NDVI Map](Screenshots/Vancouver_ndvi.png)
-![NDVI Map](Screenshots/Seattle_ndvi.png)
+<p align="center">
+  <img src="Screenshots/Vancouver_ndvi.png" width="48%">
+  <img src="Screenshots/Seattle_ndvi.png" width="48%">
+</p>
 
 # How It Works
 - Uses 5 satellite images with the least cloud coverage taken within the same season of both years, 
