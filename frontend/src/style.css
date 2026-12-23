@@ -1,6 +1,6 @@
 ﻿*{box-sizing:border-box}
 body{font:16px/1.5 'Manrope Variable',sans-serif;color:#102f29;background:#f1f7ee}
-.land{position:fixed;inset:0;z-index:-1;background:url(./hills.svg) center bottom/100% 49% no-repeat,radial-gradient(circle at 80% 24%,#fffde9 0 3%,#ffffe86e 3.2%,transparent 15%),linear-gradient(#91d5fc,#def5fd 47%,#fffde4 73%)}
+.land{position:fixed;inset:0;z-index:-1;background:url(./hills.svg) center bottom/100% 49% no-repeat,linear-gradient(#91d5fc,#def5fd 47%,#fffde4 73%)}
 .selected .land{opacity:.26}
 header,button,.search,.quick,summary,.settings,.legend{display:flex;align-items:center;justify-content:center;gap:10px}
 header{justify-content:space-between;padding:26px 5%}
@@ -48,4 +48,29 @@ dialog button{margin-left:auto}dialog h2{font-size:35px}dialog::backdrop{backgro
 .intro{animation-delay:90ms}[role=status]{animation-delay:160ms}.pair{animation-delay:220ms}
 .change{transform:translateY(22px);transition:opacity 300ms,transform 300ms ease-out}.visible{transform:none}
 button{transition:scale 150ms ease-out}button:active{scale:.96}html{scroll-behavior:smooth}}
-@media(max-width:650px){.pair{gap:6px}figure{padding:6px;border-radius:16px}figcaption{font-size:16px}.pending{font-size:12px}.quick button,.settings select{padding:8px 10px}.land{background-size:150% 36%,cover,cover}.brand{font-size:20px}header{padding:18px 3%}.search{padding-left:15px}.selected main{padding-top:25px}}
+@media(max-width:650px){.pair{gap:6px}figure{padding:6px;border-radius:16px}figcaption{font-size:16px}.pending{font-size:12px}.quick button,.settings select{padding:8px 10px}.land{background-size:150% 36%,cover}.brand{font-size:20px}header{padding:18px 3%}.search{padding-left:15px}.selected main{padding-top:25px}}
+
+.sky-toggle{position:absolute;left:80%;top:max(124px,24vh);translate:-50% -50%;width:clamp(64px,7vw,112px);aspect-ratio:1;padding:0;border-radius:50%;color:#fffde6;background:radial-gradient(#ffffdc88,transparent 70%);box-shadow:0 0 80px 30px #fffdd97a}
+.sky-toggle svg{width:100%;filter:drop-shadow(0 0 14px #fff8ca)}
+.sky-toggle:focus-visible{outline:3px solid #17634c;outline-offset:5px}
+@media(hover:hover){.sky-toggle:hover svg{filter:drop-shadow(0 0 22px currentColor)}}
+@media(max-width:900px){.sky-toggle{left:89%;top:119px;width:58px}}
+@media(max-width:520px){.sky-toggle{top:100px;left:90%;width:48px}main{padding-top:max(60px,9vh)}}
+html[data-theme=dark]{color-scheme:dark}
+[data-theme=dark] body{background:#091829;color:#effaf6}
+[data-theme=dark] .land{background:linear-gradient(#08122d,#173759 48%,#437f89 79%)}
+[data-theme=dark] .land::before,[data-theme=dark] .land::after{content:"";position:absolute;inset:0}
+[data-theme=dark] .land::before{background:radial-gradient(circle at 15% 35%,#fff9 1px,transparent 1.5px) 0 0/173px 149px,radial-gradient(circle at 73% 14%,#ddffff88 .8px,transparent 1.3px) 0 0/113px 193px,radial-gradient(circle at 45% 65%,#fff6 1px,transparent 1.6px) 0 0/283px 217px;mask-image:linear-gradient(black,transparent 75%)}
+[data-theme=dark] .land::after{background:url(./hills.svg) center bottom/100% 49% no-repeat;filter:hue-rotate(65deg) brightness(.37) saturate(.8)}
+@media(max-width:650px){[data-theme=dark] .land::after{background-size:150% 36%}}
+[data-theme=dark] .sky-toggle{color:#f4f8ff;background:none;box-shadow:none;outline-color:#c1fa78}
+[data-theme=dark] .sky-toggle svg{filter:drop-shadow(0 0 18px #b8daffad)}
+[data-theme=dark] em{color:#adf5c8}
+[data-theme=dark] .search{background:#102537dd;border-color:#95bcb6;box-shadow:0 4px #081621,0 16px 35px #00162545}
+[data-theme=dark] input::placeholder{color:#b0c4cf}
+[data-theme=dark] .search:focus-within{outline-color:#b1eece}
+[data-theme=dark] .search button{color:#102f29}
+[data-theme=dark] :is(#cities,dialog){background:#112837;color:#effaf6}
+[data-theme=dark] #cities :is([aria-selected=true],button:hover){background:#28534f}
+[data-theme=dark] :is(.quick button,header>button+button,.settings select,.settings button,.down,figure,dialog){background-color:#112b3bec;border-color:#567683}
+[data-theme=dark] :is(img,.pending){background:#172335;outline-color:#fff2}

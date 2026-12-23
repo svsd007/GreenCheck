@@ -1,4 +1,4 @@
-﻿import {useState,useEffect,useRef} from 'react'
+import {useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Leaf,Check,Info,Search,ArrowRight,MapPin,ArrowDown,SlidersHorizontal,X} from 'lucide-react'
 import '@fontsource-variable/manrope'
@@ -53,6 +53,22 @@ function Results({r,retry}:{r:Result,retry:()=>void}){
   </section>
 }
 
+function ThemeToggle(){
+  const [night,setNight]=useState(()=>document.documentElement.dataset.theme==='dark')
+  const label=night?'Switch to light mode':'Switch to dark mode'
+  function switchTheme(){
+    const theme=night?'light':'dark'
+    document.documentElement.dataset.theme=theme
+    setNight(!night)
+    try{localStorage.setItem('greencheck-theme',theme)}catch{/* Session only */}
+  }
+  return <button className="sky-toggle" aria-label={label} title={label} onClick={switchTheme}>
+    <svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">
+      {night?<path d="M51 46A26 26 0 0 1 24 5a27 27 0 1 0 27 41Z"/>:<circle cx="32" cy="32" r="26"/>}
+    </svg>
+  </button>
+}
+
 function App(){
   const [cities,setCities]=useState<City[]>([])
   const [query,type]=useState(''),[open,toggle]=useState(false),[index,highlight]=useState(0)
@@ -88,7 +104,7 @@ function App(){
     }catch(e){if(current===id.current)display({...next,error:(e as Error).message})}
   }
   return <div className={report?'selected':''}>
-    <div className="land"/><header><button className="brand" onClick={()=>{id.current++;display(undefined);type('');toggle(false)}}><b><Leaf/><Check/></b>GreenCheck</button><button onClick={()=>info.current?.showModal()}><Info size={17}/> About</button></header>
+    <div className="land"/>{!report&&<ThemeToggle/>}<header><button className="brand" onClick={()=>{id.current++;display(undefined);type('');toggle(false)}}><b><Leaf/><Check/></b>GreenCheck</button><button onClick={()=>info.current?.showModal()}><Info size={17}/> About</button></header>
     <main>{!report&&<><h1>How green is<br/><em>your city?</em></h1><p>Explore vegetation change through Landsat imagery.</p></>}
     <div className="bank" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))toggle(false)}}>
       <div className="search"><Search/><input ref={input} placeholder="Search for a city" aria-label="Search for a city" role="combobox" aria-expanded={open} aria-controls="cities" aria-activedescendant={open&&matches.length?'opt'+index:undefined} value={query}
