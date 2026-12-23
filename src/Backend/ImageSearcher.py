@@ -1,4 +1,4 @@
-import backend.ImageGenerator as ImageGenerator
+import Backend.ImageGenerator as ImageGenerator
 import numpy as np
 import rasterio
 

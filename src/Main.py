@@ -1,6 +1,6 @@
-import backend.ImageGenerator as ImageGenerator
-import backend.Comparator as Comparator
-import backend.ImageSearcher as ImageSearcher
+import Backend.ImageGenerator as ImageGenerator
+import Backend.Comparator as Comparator
+import Backend.ImageSearcher as ImageSearcher
 
 import numpy as np
 
