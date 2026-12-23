@@ -1,0 +1,51 @@
+﻿*{box-sizing:border-box}
+body{font:16px/1.5 'Manrope Variable',sans-serif;color:#102f29;background:#f1f7ee}
+.land{position:fixed;inset:0;z-index:-1;background:url(./hills.svg) center bottom/100% 49% no-repeat,radial-gradient(circle at 80% 24%,#fffde9 0 3%,#ffffe86e 3.2%,transparent 15%),linear-gradient(#91d5fc,#def5fd 47%,#fffde4 73%)}
+.selected .land{opacity:.26}
+header,button,.search,.quick,summary,.settings,.legend{display:flex;align-items:center;justify-content:center;gap:10px}
+header{justify-content:space-between;padding:26px 5%}
+button,input,select{font:inherit;color:inherit;border:0;background:none}
+button,summary,select{cursor:pointer;font-weight:650}
+.brand{font-weight:850;font-size:24px;letter-spacing:-1.2px}
+b{display:grid;place-items:center;background:#123d33;color:#c5fa74;width:38px;height:38px;border-radius:13px}
+b svg{grid-area:1/1}b svg+svg{width:14px;transform:translate(-6px,5px);background:#123d33;border-radius:50%}
+main{text-align:center;margin:auto;width:min(1100px,92%);padding:clamp(32px,9vh,125px) 0 95px}
+h1,h2{font-size:clamp(50px,7.3vw,108px);line-height:1.01;letter-spacing:-.075em;margin:0;font-weight:800}
+em{font:italic 1.1em Georgia;letter-spacing:-.065em;color:#186449}
+p{margin:18px auto 30px;font-size:clamp(15px,1.35vw,19px)}
+.bank{position:relative;max-width:610px;margin:auto;z-index:3}
+.search{padding:9px 10px 9px 24px;border:1.5px solid #143c32;border-radius:40px;background:#ffffffbf;backdrop-filter:blur(18px);box-shadow:0 4px #153e34,0 18px 35px #1349361a}
+input{flex:1;min-width:0;font-size:18px;outline:none}
+.search:focus-within{outline:3px solid #2f896677;outline-offset:4px}
+.search button{background:#c1fa78;border:1px solid;border-radius:100%;height:48px;width:48px}
+#cities{position:absolute;top:calc(100% + 12px);width:100%;background:#fcfffa;box-shadow:0 10px 35px #133e3426;border-radius:22px;max-height: min(290px,36vh);overflow:auto;padding:8px;overscroll-behavior:contain}
+#cities button{width:100%;padding:13px;border-radius:14px;text-align:left}
+small{margin-left:auto;font-weight:500}
+#cities [aria-selected=true],#cities button:hover{background:#e1f6ce}
+.quick{margin:26px auto 20px}
+.quick button,header>button+button,.settings select,.settings button,.down{background:#ffffff83;border:1px solid #ffffffce;border-radius:24px;padding:8px 17px;font-size:14px}
+summary{font-size:14px;text-transform:capitalize;list-style:none;width:fit-content;margin:auto}
+.settings{margin:12px auto;flex-wrap:wrap}
+.selected main{padding-top:12px}
+.selected details{margin:20px auto 38px}
+h2{font-size:clamp(38px,5vw,68px)}
+.intro{margin:15px auto 8px;text-transform:capitalize}
+[role=status]{font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px auto}
+figure,dialog{margin:0;background:#ffffffb8;border-radius:24px;border:1px solid #fff;padding:14px;box-shadow:0 10px 34px #18363112}
+figcaption{text-align:left;font-weight:800;font-size:22px;padding:2px 6px 14px}
+img,.pending{width:100%;display:grid;place-items:center;aspect-ratio:1.3;object-fit:contain;border-radius:12px;background:#dde9e4;outline:1px solid #0001;outline-offset:-1px}
+.down,.change,.legend,dialog{margin:auto}
+.change{max-width:750px;padding:85px 0;opacity:0}
+.change.visible{opacity:1}
+.legend{margin-top:20px}
+i{width:200px;height:10px;background:linear-gradient(90deg,#a50026,#f46d43,#ffffbf,#66bd63,#006837)}
+dialog{width:min(92%,500px);color:inherit;padding:30px;background:#f8fff6}
+dialog button{margin-left:auto}dialog h2{font-size:35px}dialog::backdrop{background:#14392f66}
+@media(prefers-reduced-motion:no-preference){
+@keyframes enter{from{opacity:0;transform:translate(-16px,-14px)}to{opacity:1;transform:none}}
+.report>h2,.intro,[role=status],.pair{animation:enter 300ms cubic-bezier(.2,0,0,1) both}
+.intro{animation-delay:90ms}[role=status]{animation-delay:160ms}.pair{animation-delay:220ms}
+.change{transform:translateY(22px);transition:opacity 300ms,transform 300ms ease-out}.visible{transform:none}
+button{transition:scale 150ms ease-out}button:active{scale:.96}html{scroll-behavior:smooth}}
+@media(max-width:650px){.pair{gap:6px}figure{padding:6px;border-radius:16px}figcaption{font-size:16px}.pending{font-size:12px}.quick button,.settings select{padding:8px 10px}.land{background-size:150% 36%,cover,cover}.brand{font-size:20px}header{padding:18px 3%}.search{padding-left:15px}.selected main{padding-top:25px}}

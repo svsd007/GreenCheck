@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 540" preserveAspectRatio="none">
+<defs>
+<linearGradient id="a" x2=".3" y2="1"><stop stop-color="#d5f481"/><stop offset="1" stop-color="#54ae72"/></linearGradient>
+<linearGradient id="b" x2=".9" y2=".5"><stop stop-color="#a6df54"/><stop offset="1" stop-color="#28946b"/></linearGradient>
+<linearGradient id="c" x2="0" y2="1"><stop stop-color="#86ce4d"/><stop offset="1" stop-color="#238868"/></linearGradient>
+<filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3"/></filter>
+</defs>
+<path fill="#a6dacf" d="M0 240Q140 165 390 290T910 285T1500 195V540H0Z"/>
+<path fill="url(#a)" d="M0 160C440 145 550 524 1500 232V540H0Z"/>
+<path fill="url(#b)" d="M1500 128C1180 96 950 426 0 465V540H1500Z"/>
+<path fill="url(#c)" d="M0 280Q330 250 985 540H0Z"/>
+<path fill="#296f57" opacity=".45" d="M1500 345Q1260 352 930 540H1500Z"/>
+<rect width="1500" height="540" filter="url(#grain)" opacity=".075"/>
+</svg>

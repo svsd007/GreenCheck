@@ -13,13 +13,33 @@ Check how green your neighborhood is by inputting coordinates of the desired are
 - Calculates percent change of NDVI from both years.
 
 
-# Libraries 
-!!(These need to be downloaded for this to work)!!
-- Numpy
-- Matplotlib
-- Rasterio
-- Shapely
-- Microsoft Planetary Computer
+## Run GreenCheck on Windows
+
+Install Node.js 24 and run `.\run.cmd ui` to build the React interface and open http://127.0.0.1:5050.
+Search by city or pick a suggested city. The 35 configured study areas use their existing
+bounds. Other [GeoNames](https://www.geonames.org/) entries use approximate 24 km
+square samples. Completed maps are saved locally in `.greencheck-cache`.
+Keep the terminal open during analysis. Press Ctrl+C there to stop the server.
+For the original command-line workflow, follow the steps below.
+
+With Python 3.12 installed, open PowerShell in the project folder and run
+
+```powershell
+.\run.cmd
+```
+
+The launcher creates or reuses the local `.venv-test` environment. It runs
+pip on first use and whenever `requirements.txt` changes. Ordinary pulls
+and pushes reuse the installed packages. Satellite imagery still needs internet access.
+
+In VS Code, select `.venv-test\Scripts\python.exe` for this workspace.
+When adding a library, add its pip package name to `requirements.txt` and
+commit that file with your code. Each checkout keeps its own environment.
+To repair missing packages manually, run
+
+```powershell
+.\.venv-test\Scripts\python.exe -m pip install -r requirements.txt
+```
 
 # Future Improvements:
 - Adjust ImageSearcher to use existing number of images that it could find if there was less than 5 images found within that year and warn user that it might not be as accurate

@@ -1,0 +1,7 @@
+matplotlib
+numpy
+planetary-computer
+pystac-client
+rasterio
+shapely
+Flask

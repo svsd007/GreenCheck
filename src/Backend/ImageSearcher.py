@@ -10,19 +10,34 @@ from rasterio.transform import from_origin
 from math import floor, ceil
 from shapely.geometry import box, mapping
 
+
+# class ImageSearcher:
+#     def __init__(self, oldYear: str, newYear: str, season: str,
+#                  dictionary: dict[str, tuple[float, float] | str]):
+# Sidhaks clarifcation
+
 # Represents the Image searcher to get images with averaed pixel values and overlapping bounds in the area of interest
 class ImageSearcher:
     def __init__(self, oldYear : str, newYear : str, season : str, dictionary):
         minLongitude, maxLongitude = dictionary["lon"]
+        # tuple unpacking I just learned this lol -sidhak
+        # assigns first part of tuple and second part of tuple with respect to thosee values
         minLatitude, maxLatitude = dictionary["lat"]
 
         self.aoi = mapping(box(minLongitude, minLatitude, maxLongitude, maxLatitude))
+        # area of interest creaetd
+        
+
+        # touple
         self.bounds = (minLongitude, minLatitude, maxLongitude, maxLatitude)
 
+
+        #strings
         self.oldYear = oldYear
         self.newYear = newYear
         self.season = season
 
+        print(f"Searching Landsat for {dictionary['city']} ({season} {oldYear} and {newYear})...")
         generator1 = ImageGenerator.ImageGenerator(oldYear, season)
         generator2 = ImageGenerator.ImageGenerator(newYear, season)
 
@@ -32,6 +47,7 @@ class ImageSearcher:
         imageSet1 = generator1.getImg()
         imageSet2 = generator2.getImg()
 
+        print(f"Selected {len(imageSet1) + len(imageSet2)} scenes. Preparing the image grid...")
         self.oldMedianImage, self.newMedianImage = self.mergeImages(imageSet1, imageSet2)
 
     # REQUIRES: oldImageSet date < newImageSet date
@@ -81,7 +97,8 @@ class ImageSearcher:
             target_crs,
             self.aoi
         )
-        for image in images:
+        for index, image in enumerate(images, 1):
+            print(f"Reading scene {index}/{len(images)} for this season: {image.id}")
             with rasterio.open(image.assets["red"].href) as src:
                 with WarpedVRT(
                     src,

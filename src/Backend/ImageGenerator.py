@@ -21,6 +21,7 @@ class ImageGenerator:
             "https://planetarycomputer.microsoft.com/api/stac/v1",
             modifier=pc.sign_inplace,
         )
+        # Client is a class from pysatic_client to interact with STAC apis
 
         start, end = self.seasons[season.lower()]
         if season.lower() == "winter":
@@ -38,6 +39,7 @@ class ImageGenerator:
             query = {"eo:cloud_cover": {"lt": 50}},     # filters images with less than 50% cloud coverage
             max_items = 500,
         )
+        # i guess search is a method of client
         
         self.items = list(search.items())
 
