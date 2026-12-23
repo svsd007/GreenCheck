@@ -1,6 +1,6 @@
 # Stores min/max longitude and latitude values for known cities
 # Formatted as "lon/lat" : (MIN_VALUE, MAX_VALUE)
-# Can adjust these max,min values to include more area or create your own area of interest.
+# Can adjust these max,min values to include more area or create your own area of interest (edit Main afterwards to show it).
 
 CITIES = {
     "Vancouver": {"lat" : (49.1, 49.4), "lon": (-123.3, -122.8), "city" : "Vancouver"}, 

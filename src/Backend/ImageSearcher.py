@@ -129,7 +129,7 @@ class ImageSearcher:
         return redImages, nir08Images, qaImages
     
     # REQUIRES: len(redimgs) == len(nirimgs) == len(qaimgs)
-    # EFFECTS: returns redImages and nirImages after being filtered for cloud, snow, and all qaimg filter options
+    # EFFECTS: returns redImages and nirImages after being filtered
     def filterQA(self, redimgs, nirimgs, qaimgs):
         redOutput = []
         nirOutput = []
