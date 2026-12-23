@@ -1,0 +1,41 @@
+# Stores min/max longitude and latitude values for known cities
+# Formatted as "lon/lat" : (MIN_VALUE, MAX_VALUE)
+# Can adjust these max,min values to include more area or create your own area of interest.
+
+CITIES = {
+    "Vancouver": {"lat" : (49.1, 49.4), "lon": (-123.3, -122.8), "city" : "Vancouver"}, 
+    "Kyoto": {"lat" : (34.95, 35.08), "lon" : (135.68, 135.85), "city": "Kyoto"},
+    "Tokyo": {"lat": (35.55, 35.75), "lon": (139.6, 139.85), "city": "Tokyo"},
+    "New York": {"lat": (40.6, 40.85), "lon": (-74.1, -73.85), "city": "New York"},
+    "London": {"lat": (51.4, 51.6), "lon": (-0.25, 0.05), "city": "London"},
+    "Paris": {"lat": (48.8, 48.92), "lon": (2.25, 2.45), "city": "Paris"},
+    "Sydney": {"lat": (-33.95, -33.8), "lon": (151.1, 151.3), "city": "Sydney"},
+    "Melbourne": {"lat": (-37.9, -37.75), "lon": (144.85, 145.05), "city": "Melbourne"},
+    "Beijing": {"lat": (39.8, 40.0), "lon": (116.25, 116.5), "city": "Beijing"},
+    "Shanghai": {"lat": (31.1, 31.3), "lon": (121.35, 121.6), "city": "Shanghai"},
+    "Seoul": {"lat": (37.45, 37.65), "lon": (126.85, 127.15), "city": "Seoul"},
+    "Singapore": {"lat": (1.25, 1.4), "lon": (103.75, 103.9), "city": "Singapore"},
+    "Bangkok": {"lat": (13.65, 13.85), "lon": (100.45, 100.7), "city": "Bangkok"},
+    "Mumbai": {"lat": (18.9, 19.2), "lon": (72.75, 73.0), "city": "Mumbai"},
+    "Delhi": {"lat": (28.45, 28.75), "lon": (76.95, 77.3), "city": "Delhi"},
+    "Dubai": {"lat": (25.1, 25.3), "lon": (55.15, 55.4), "city": "Dubai"},
+    "Istanbul": {"lat": (40.9, 41.1), "lon": (28.85, 29.1), "city": "Istanbul"},
+    "Rome": {"lat": (41.8, 41.95), "lon": (12.4, 12.6), "city": "Rome"},
+    "Madrid": {"lat": (40.3, 40.5), "lon": (-3.8, -3.55), "city": "Madrid"},
+    "Barcelona": {"lat": (41.3, 41.45), "lon": (2.05, 2.25), "city": "Barcelona"},
+    "Amsterdam": {"lat": (52.3, 52.45), "lon": (4.8, 5.0), "city": "Amsterdam"},
+    "Berlin": {"lat": (52.4, 52.6), "lon": (13.25, 13.55), "city": "Berlin"},
+    "Toronto": {"lat": (43.6, 43.8), "lon": (-79.55, -79.3), "city": "Toronto"},
+    "Montreal": {"lat": (45.45, 45.6), "lon": (-73.7, -73.5), "city": "Montreal"},
+    "Los Angeles": {"lat": (33.9, 34.1), "lon": (-118.4, -118.15), "city": "Los Angeles"},
+    "San Francisco": {"lat": (37.7, 37.85), "lon": (-122.55, -122.35), "city": "San Francisco"},
+    "Chicago": {"lat": (41.8, 42.0), "lon": (-87.75, -87.55), "city": "Chicago"},
+    "Mexico City": {"lat": (19.3, 19.5), "lon": (-99.25, -99.05), "city": "Mexico City"},
+    "Rio de Janeiro": {"lat": (-23.05, -22.85), "lon": (-43.3, -43.1), "city": "Rio de Janeiro"},
+    "Cape Town": {"lat": (-34.0, -33.85), "lon": (18.35, 18.55), "city": "Cape Town"},
+    "Cairo": {"lat": (29.9, 30.15), "lon": (31.15, 31.4), "city": "Cairo"},
+    "Nairobi": {"lat": (-1.4, -1.2), "lon": (36.7, 36.9), "city": "Nairobi"},
+    "Chengdu": {"lat": (30.55, 30.75), "lon": (103.95, 104.15), "city": "Chengdu"},
+    "Ottawa": {"lat": (45.3, 45.5), "lon": (-75.8, -75.55), "city": "Ottawa"},
+    "Seattle": {"lat": (47.5, 47.75), "lon": (-122.45, -122.2), "city": "Seattle"}
+}

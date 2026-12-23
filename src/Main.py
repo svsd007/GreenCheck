@@ -1,12 +1,16 @@
 import Backend.ImageGenerator as ImageGenerator
 import Backend.Comparator as Comparator
 import Backend.ImageSearcher as ImageSearcher
-
 import numpy as np
-
 import matplotlib.pyplot as plt
 
-imgsearcher = ImageSearcher.ImageSearcher("1990", "2024", "summer", -123.3, 49.1, -122.8, 49.4)
+from Backend.Cities import CITIES
+
+city = CITIES["Ottawa"] # Change this line to the city to be analysed
+cityName = city["city"]
+
+# Change Year1, Year2, spring/summer/autumn/winter for 2 different years in the same season
+imgsearcher = ImageSearcher.ImageSearcher("2000", "2020", "spring", city) 
 oldImgs, newImgs = imgsearcher.getProcessedImgs()
 comparator = Comparator.Comparator(oldImgs, newImgs)
 
@@ -17,9 +21,7 @@ print(f"{percentChange}")
 plt.close("all")
 
 oldYear, newYear, season = imgsearcher.getDate()
-
 valid = np.isfinite(ndvi)
-
 limit = np.nanpercentile(np.abs(ndvi[valid]), 98)
 
 plt.figure(figsize=(10, 8))
@@ -31,10 +33,9 @@ img = plt.imshow(
     vmax=limit
 )
 
-plt.colorbar(img, label="NDVI Change (2023 - 1984)")
-
-plt.title(f"Vancouver NDVI Change - {oldYear} to {newYear}")
+plt.colorbar(img)
+plt.title(f"{cityName} NDVI Change - {oldYear} to {newYear}")
 plt.axis("off")
 plt.tight_layout()
-plt.savefig("vancouver_ndvi.png", dpi=150)
+plt.savefig(f"{cityName}_ndvi.png", dpi=150)
 plt.show()

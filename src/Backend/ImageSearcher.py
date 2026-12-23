@@ -12,7 +12,9 @@ from shapely.geometry import box, mapping
 
 # Represents the Image searcher to get images with averaed pixel values and overlapping bounds in the area of interest
 class ImageSearcher:
-    def __init__(self, oldYear : str, newYear : str, season : str, minLongitude : float, minLatitude : float, maxLongitude : float, maxLatitude : float):
+    def __init__(self, oldYear : str, newYear : str, season : str, dictionary):
+        minLongitude, maxLongitude = dictionary["lon"]
+        minLatitude, maxLatitude = dictionary["lat"]
 
         self.aoi = mapping(box(minLongitude, minLatitude, maxLongitude, maxLatitude))
         self.bounds = (minLongitude, minLatitude, maxLongitude, maxLatitude)
